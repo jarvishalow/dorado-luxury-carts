@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorado Luxury Carts — Authorized Garia Dealer | Dorado Beach, Puerto Rico</title>
+<meta name="description" content="Authorized Garia dealer in Dorado Beach, Puerto Rico. Luxury golf carts, street-legal vehicles, sales, service & customization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #A68B3C;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-card: #1A1A1A;
+  --bg-card-hover: #222222;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A0A0A0;
+  --text-muted: #666666;
+  --border: #2A2A2A;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1rem 2rem;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s;
+}
+nav.scrolled { border-bottom-color: var(--border); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--gold); text-decoration: none; letter-spacing: 0.5px;
+}
+.nav-logo span { color: var(--text-primary); font-weight: 400; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;
+  font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--bg-primary) !important;
+  padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--bg-primary) !important; }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text-primary); margin: 5px 0; transition: 0.3s; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #0A0A0A 0%, #1a1510 50%, #0A0A0A 100%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 900px; padding: 2rem;
+}
+.hero-badge {
+  display: inline-block; padding: 0.4rem 1.2rem; border: 1px solid var(--gold);
+  border-radius: 50px; font-size: 0.75rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;
+  margin: 0 auto 2.5rem; line-height: 1.7;
+}
+.btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem; border-radius: 4px; font-size: 0.9rem;
+  font-weight: 600; text-decoration: none; transition: all 0.3s;
+  letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--gold); color: var(--bg-primary); }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+.btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  color: var(--text-muted); font-size: 0.75rem; letter-spacing: 2px;
+  text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.hero-scroll .line { width: 1px; height: 40px; background: var(--gold); animation: scrollLine 2s infinite; }
+@keyframes scrollLine { 0%,100% { opacity: 0.3; transform: scaleY(0.5); } 50% { opacity: 1; transform: scaleY(1); } }
+
+/* SECTIONS */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; margin-bottom: 1rem; line-height: 1.2;
+}
+.section-subtitle {
+  color: var(--text-secondary); font-size: 1.05rem; max-width: 600px; line-height: 1.7;
+}
+.section-header { margin-bottom: 4rem; }
+.section-header.center { text-align: center; }
+.section-header.center .section-subtitle { margin: 0 auto; }
+
+/* MODELS */
+#models { background: var(--bg-secondary); }
+.models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+.model-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; transition: all 0.4s;
+}
+.model-card:hover { transform: translateY(-6px); border-color: var(--gold-dark); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.model-img {
+  width: 100%; height: 240px; object-fit: cover;
+  background: #151515;
+}
+.model-body { padding: 1.5rem; }
+.model-name {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.model-tagline { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.2rem; }
+.model-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+.spec { display: flex; flex-direction: column; }
+.spec-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.spec-value { font-size: 0.95rem; font-weight: 500; }
+.model-price { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.price-from { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.price-amount { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+.model-cta {
+  display: block; text-align: center; padding: 0.7rem; border: 1px solid var(--gold);
+  color: var(--gold); text-decoration: none; border-radius: 4px; font-size: 0.85rem;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.3s;
+}
+.model-cta:hover { background: var(--gold); color: var(--bg-primary); }
+
+/* WHY GARIA */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.feature {
+  padding: 2rem; border: 1px solid var(--border); border-radius: 12px;
+  transition: all 0.3s;
+}
+.feature:hover { border-color: var(--gold-dark); background: var(--bg-card); }
+.feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+.feature h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.feature p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+/* DORADO */
+#dorado {
+  background: var(--bg-secondary);
+  position: relative;
+}
+.dorado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.dorado-img {
+  width: 100%; height: 400px; object-fit: cover; border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.dorado-points { list-style: none; margin-top: 1.5rem; }
+.dorado-points li {
+  padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  color: var(--text-secondary); font-size: 0.95rem;
+}
+.dorado-points li::before {
+  content: '◆'; color: var(--gold); font-size: 0.6rem; margin-top: 0.4rem; flex-shrink: 0;
+}
+
+/* SERVICES */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.service-card {
+  padding: 2.5rem 2rem; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; text-align: center; transition: all 0.3s;
+}
+.service-card:hover { border-color: var(--gold-dark); transform: translateY(-4px); }
+.service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.service-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.service-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
+
+/* ABOUT */
+#about { background: var(--bg-secondary); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-text p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7; font-size: 0.95rem; }
+.about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.stat { text-align: center; }
+.stat-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold); }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+.about-img { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+/* CONTACT */
+#contact { background: var(--bg-primary); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.contact-info { display: flex; flex-direction: column; gap: 2rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-item-icon { font-size: 1.5rem; flex-shrink: 0; }
+.contact-item h4 { font-size: 0.9rem; margin-bottom: 0.2rem; }
+.contact-item p { color: var(--text-secondary); font-size: 0.9rem; }
+.contact-item a { color: var(--gold); text-decoration: none; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form input, .contact-form textarea, .contact-form select {
+  width: 100%; padding: 0.9rem 1rem; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text-primary); font-family: var(--font-body);
+  font-size: 0.9rem; transition: border-color 0.3s; outline: none;
+}
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--gold); }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.contact-form select option { background: var(--bg-card); }
+.map-container {
+  margin-top: 2rem; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); height: 300px;
+}
+.map-container iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.8) invert(0.92) contrast(0.85); }
+
+/* FOOTER */
+footer {
+  padding: 3rem 2rem; border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold); font-weight: 700; }
+.footer-logo span { color: var(--text-primary); font-weight: 400; }
+.footer-copy { color: var(--text-muted); font-size: 0.8rem; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,0.98); flex-direction: column; align-items: center;
+    justify-content: center; gap: 2rem; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: block; z-index: 1001; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  .nav-links a { font-size: 1.2rem; }
+  section { padding: 4rem 1.5rem; }
+  .models-grid { grid-template-columns: 1fr; }
+  .dorado-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .stat-number { font-size: 1.8rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Dorado <span>Luxury Carts</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#models" onclick="closeNav()">Models</a></li>
+      <li><a href="#why-garia" onclick="closeNav()">Why Garia</a></li>
+      <li><a href="#dorado" onclick="closeNav()">Dorado Beach</a></li>
+      <li><a href="#services" onclick="closeNav()">Services</a></li>
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#contact" onclick="closeNav()" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Authorized Garia Dealer — Puerto Rico</div>
+    <h1>Luxury Meets <em>Island Living</em></h1>
+    <p>Experience the world's finest golf cars at Dorado Beach. Danish-designed, hand-finished, and built for those who refuse to compromise — on or off the course.</p>
+    <div class="btn-group">
+      <a href="#models" class="btn btn-primary">Explore Models</a>
+      <a href="#contact" class="btn btn-outline">Schedule a Viewing</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <div class="section-label">The Collection</div>
+      <h2 class="section-title">Featured Models</h2>
+      <p class="section-subtitle">Each Garia is a masterpiece of Scandinavian design, automotive-grade engineering, and unmatched luxury.</p>
+    </div>
+    <div class="models-grid">
+      <!-- Courtesy 4+2 -->
+      <div class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?w=600&h=400&fit=crop&q=80" alt="Garia Courtesy 4+2" class="model-img" onerror="this.style.background='linear-gradient(135deg,#1a1a1a,#2a2a2a)';this.alt='Garia Courtesy 4+2'">
+        <div class="model-body">
+          <h3 class="model-name">Garia Courtesy 4+2</h3>
+          <p class="model-tagline">The ultimate resort shuttle — luxury on every seat</p>
+          <div class="model-specs">
+            <div class="spec"><span class="spec-label">Seating</span><span class="spec-value">Up to 6 Passengers</span></div>
+            <div class="spec"><span class="spec-label">Drive</span><span class="spec-value">Electric / AC Motor</span></div>
+            <div class="spec"><span class="spec-label">Design</span><span class="spec-value">European Crafted</span></div>
+            <div class="spec"><span class="spec-label">Options</span><span class="spec-value">Roadster / OFF-X</span></div>
+          </div>
+          <div class="model-price">
+            <span class="price-from">Starting from</span>
+            <span class="price-amount">$18,900</span>
+          </div>
+          <a href="#contact" class="model-cta">Request Quote</a>
+        </div>
+      </div>
+      <!-- Via -->
+      <div class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=400&fit=crop&q=80" alt="Garia Via" class="model-img" onerror="this.style.background='linear-gradient(135deg,#1a1a1a,#2a2a2a)'">
+        <div class="model-body">
+          <h3 class="model-name">Garia Via</h3>
+          <p class="model-tagline">Street-legal luxury — from the course to the café</p>
+          <div class="model-specs">
+            <div class="spec"><span class="spec-label">Top Speed</span><span class="spec-value">25 mph (US LSV)</span></div>
+            <div class="spec"><span class="spec-label">Legal</span><span class="spec-value">US Street Legal</span></div>
+            <div class="spec"><span class="spec-label">Features</span><span class="spec-value">Lights / Mirrors / Horn</span></div>
+            <div class="spec"><span class="spec-label">Options</span><span class="spec-value">OFF-X / 15" Rims</span></div>
+          </div>
+          <div class="model-price">
+            <span class="price-from">Starting from</span>
+            <span class="price-amount">$22,500</span>
+          </div>
+          <a href="#contact" class="model-cta">Request Quote</a>
+        </div>
+      </div>
+      <!-- Golf Car -->
+      <div class="model-card reveal">
+        <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=600&h=400&fit=crop&q=80" alt="Garia Golf Car" class="model-img" onerror="this.style.background='linear-gradient(135deg,#1a1a1a,#2a2a2a)'">
+        <div class="model-body">
+          <h3 class="model-name">Garia Golf Car</h3>
+          <p class="model-tagline">A golf car in its purest, most elegant form</p>
+          <div class="model-specs">
+            <div class="spec"><span class="spec-label">Purpose</span><span class="spec-value">On-Course Excellence</span></div>
+            <div class="spec"><span class="spec-label">Unique</span><span class="spec-value">Built-in Refrigerator</span></div>
+            <div class="spec"><span class="spec-label">Seating</span><span class="spec-value">2 or 2+2</span></div>
+            <div class="spec"><span class="spec-label">Finish</span><span class="spec-value">Automotive Paint</span></div>
+          </div>
+          <div class="model-price">
+            <span class="price-from">Starting from</span>
+            <span class="price-amount">$16,500</span>
+          </div>
+          <a href="#contact" class="model-cta">Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GARIA -->
+<section id="why-garia">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <div class="section-label">Craftsmanship</div>
+      <h2 class="section-title">Why Garia</h2>
+      <p class="section-subtitle">Born in Denmark, refined for the world's most discerning communities.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="feature-icon">🇩🇰</div>
+        <h3>Danish Design</h3>
+        <p>Minimalist Scandinavian aesthetics meet automotive-grade engineering. Every line is intentional, every surface refined.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🎨</div>
+        <h3>Full Customization</h3>
+        <p>Choose from hundreds of color combinations, seat materials, wheel options, and accessories. Your Garia is uniquely yours.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>Electric Performance</h3>
+        <p>Powerful AC motors deliver smooth, silent acceleration. Lithium battery options provide extended range with fast charging.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🏆</div>
+        <h3>Automotive Quality</h3>
+        <p>Real automotive paint, genuine materials, and car-like build quality. Garia is produced in Europe to the highest standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DORADO BEACH -->
+<section id="dorado">
+  <div class="section-inner">
+    <div class="dorado-grid">
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=600&h=400&fit=crop&q=80" alt="Dorado Beach Puerto Rico" class="dorado-img">
+      </div>
+      <div class="reveal">
+        <div class="section-label">The Destination</div>
+        <h2 class="section-title">Why Dorado Beach</h2>
+        <p class="section-subtitle">Puerto Rico's most exclusive enclave deserves the world's finest golf car.</p>
+        <ul class="dorado-points">
+          <li>Home to the Ritz-Carlton Reserve and TPC golf courses</li>
+          <li>Gated resort communities where a luxury cart is essential</li>
+          <li>Year-round tropical climate — perfect for open-air cruising</li>
+          <li>Growing demand for street-legal low-speed vehicles on the island</li>
+          <li>No federal income tax on residents — invest in the lifestyle</li>
+          <li>Minutes from San Juan with a world away from the rush</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <div class="section-label">Full Service</div>
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-subtitle">From your first test drive to years of ownership, we're your dedicated Garia partner.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🚗</div>
+        <h3>Sales & Consultation</h3>
+        <p>Personal walkthroughs of every model. Configure your dream Garia with our team and experience it firsthand.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Service & Parts</h3>
+        <p>Factory-trained technicians, genuine Garia parts, and maintenance plans to keep your vehicle in perfect condition.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Customization</h3>
+        <p>Bespoke paint, premium upholstery, sound systems, lighting packages — make your Garia one of a kind.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💳</div>
+        <h3>Financing</h3>
+        <p>Flexible financing options and lease programs tailored for individuals, resorts, and property developments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Dorado Luxury Carts</h2>
+        <div class="about-text">
+          <p>As Dorado Beach's authorized Garia dealer, we bring the pinnacle of European golf car luxury to Puerto Rico's most prestigious address.</p>
+          <p>Our showroom sits at the heart of Dorado Beach, serving the Ritz-Carlton Reserve, Plantation Village, and the island's most exclusive gated communities. We understand that here, a golf cart isn't just transportation — it's part of the lifestyle.</p>
+          <p>Our team offers white-glove service from selection through delivery and beyond. Every Garia we sell is configured to your exact specifications, delivered to your door, and backed by our local service commitment.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-number">50+</div><div class="stat-label">Carts Delivered</div></div>
+          <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Satisfaction</div></div>
+          <div class="stat"><div class="stat-number">24/7</div><div class="stat-label">Support</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1587302525159-7a4e57d1a93c?w=600&h=400&fit=crop&q=80" alt="Luxury golf cart showroom" class="about-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Start Your Garia Journey</h2>
+      <p class="section-subtitle">Schedule a private viewing or request a personalized quote today.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <h4>Showroom</h4>
+              <p>Dorado Beach, PR 00646<br>Near Ritz-Carlton Reserve</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+17875550199">(787) 555-0199</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:info@doradorluxurycarts.com">info@doradorluxurycarts.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: By Appointment</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15215.7!2d-66.27!3d18.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c036a4fa4e3b441%3A0x5f09a01576e6bfb0!2sDorado%20Beach%2C%20Dorado%2C%20Puerto%20Rico!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <input type="text" placeholder="First Name" required>
+            <input type="text" placeholder="Last Name" required>
+          </div>
+          <input type="email" placeholder="Email Address" required>
+          <input type="tel" placeholder="Phone Number">
+          <select>
+            <option value="" disabled selected>Interested In...</option>
+            <option>Garia Courtesy 4+2</option>
+            <option>Garia Via (Street Legal)</option>
+            <option>Garia Golf Car</option>
+            <option>Service & Parts</option>
+            <option>Customization</option>
+            <option>Other</option>
+          </select>
+          <textarea placeholder="Tell us about your needs..."></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Dorado <span>Luxury Carts</span></div>
+    <div class="footer-copy">&copy; 2026 Dorado Luxury Carts. Authorized Garia Dealer. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#models">Models</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Thank You!';
+  btn.style.background = '#2a7d2a';
+  setTimeout(() => { btn.textContent = 'Send Inquiry'; btn.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>
